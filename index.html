@@ -1,0 +1,756 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="description" content="Garagem Mendes Auto Car — Diagnóstico avançado e mecânica especializada de ponta. Referência absoluta em performance automotiva." />
+    <title>Garagem Mendes Auto Car | Performance e Precisão Automotiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;0,800;0,900;1,900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="loader" id="loader">
+        <div class="loader__panel loader__panel--left">
+            <span class="loader__bg-text">AUTO</span>
+            <div class="loader__left-content">
+                <div class="loader__eyebrow">Performance & Precisão</div>
+                <div class="loader__name">
+                    <span class="loader__name-line">GARAGEM</span>
+                    <span class="loader__name-line">MENDES</span>
+                </div>
+                <div class="loader__progress-wrap">
+                    <div class="loader__bar-vert">
+                        <div class="loader__bar-fill" id="loaderFill"></div>
+                    </div>
+                    <div class="loader__progress-info">
+                        <div class="loader__pct-big"><span id="loaderPct">0</span>%</div>
+                        <div class="loader__pct-label">Carregando</div>
+                    </div>
+                </div>
+                <div class="loader__status">
+                    <span class="loader__status-text" id="loaderStatus">INICIALIZANDO SISTEMA</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="loader__center-line"></div>
+        <div class="loader__spark"></div>
+        <div class="loader__spark"></div>
+        <div class="loader__spark"></div>
+
+        <div class="loader__panel loader__panel--right">
+            <span class="loader__bg-text">CAR</span>
+            <div class="loader__right-content">
+                <div class="loader__stats">
+                    <div class="loader__stat">
+                        <div class="loader__stat-val">+10</div>
+                        <div class="loader__stat-lbl">Anos de Experiência</div>
+                    </div>
+                    <div class="loader__stat">
+                        <div class="loader__stat-val">+5k</div>
+                        <div class="loader__stat-lbl">Veículos Atendidos</div>
+                    </div>
+                    <div class="loader__stat">
+                        <div class="loader__stat-val">22</div>
+                        <div class="loader__stat-lbl">Serviços Especializados</div>
+                    </div>
+                </div>
+                <div class="loader__meta">Curitiba — PR · DESDE 2019</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <header class="header" id="header" role="banner">
+        <div class="header__status-bar">
+            <span>ATENDIMENTO SEG–SEX 09H–18H</span>
+            <span>CURITIBA, PARANÁ</span>
+            <span>(41) 99590-7697</span>
+        </div>
+        <nav class="nav container" aria-label="Navegação principal">
+            <a href="#inicio" class="nav__logo" aria-label="Garagem Mendes Auto Car — Página inicial">
+                <img src="logonova.png" alt="Garagem Mendes Auto Car" />
+            </a>
+            <ul class="nav__menu" role="list">
+                <li><a href="#inicio" class="nav__link"><span class="nav__link-num">01</span>Início</a></li>
+                <li><a href="#especialidade" class="nav__link"><span class="nav__link-num">02</span>Quem Somos</a></li>
+                <li><a href="#servicos" class="nav__link"><span class="nav__link-num">03</span>Serviços</a></li>
+                <li><a href="#kits" class="nav__link"><span class="nav__link-num">04</span>Kits de Revisão</a></li>
+                <li><a href="#faq" class="nav__link"><span class="nav__link-num">05</span>FAQ</a></li>
+            </ul>
+            <div class="nav__actions">
+                <button class="nav__cart-btn" id="cartToggle" aria-label="Abrir pedido de orçamento">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 01-8 0" /></svg>
+                    <span class="cart-badge" id="cartBadge" aria-live="polite">0</span>
+                </button>
+                <button class="nav__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+        <nav class="nav__mobile" id="mobileMenu" aria-label="Menu móvel">
+            <a href="#inicio" class="nav__link">Início</a>
+            <a href="#especialidade" class="nav__link">Quem Somos</a>
+            <a href="#servicos" class="nav__link">Serviços</a>
+            <a href="#kits" class="nav__link">Kits de Revisão</a>
+            <a href="#faq" class="nav__link">FAQ</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <section class="hero" id="inicio" aria-label="Seção principal">
+            <div class="hero__bg">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80&auto=format&fit=crop" alt="Motor de alta performance em oficina especializada" loading="eager" fetchpriority="high" />
+                <div class="hero__bg-overlay"></div>
+                <div class="hero__scanlines" aria-hidden="true"></div>
+            </div>
+
+            <div class="hero__gauge" aria-hidden="true">
+                <svg viewBox="0 0 200 200" class="gauge__svg">
+                    <circle class="gauge__track" cx="100" cy="100" r="80" />
+                    <circle class="gauge__fill" cx="100" cy="100" r="80" id="gaugeFill" />
+                    <text class="gauge__label" x="100" y="95" text-anchor="middle">RPM</text>
+                    <text class="gauge__value" x="100" y="125" text-anchor="middle" id="gaugeValue">8000</text>
+                </svg>
+            </div>
+
+            <div class="container">
+                <div class="hero__content">
+                    <div class="hero__eyebrow">
+                        <span class="eyebrow__line"></span>
+                        <span class="eyebrow__tag">MECÂNICA DE PRECISÃO</span>
+                        <span class="eyebrow__tag eyebrow__tag--red">DESDE 2019</span>
+                    </div>
+                    <h1 class="hero__title">
+                        <span class="hero__title-line" data-text="PERFORMANCE">PERFORMANCE</span>
+                        <span class="hero__title-line hero__title-line--outline" data-text="E PRECISÃO">E PRECISÃO</span>
+                        <span class="hero__title-line" data-text="AUTOMOTIVA">AUTOMOTIVA</span>
+                    </h1>
+                    <p class="hero__sub">Diagnóstico avançado e mecânica especializada de ponta para quem exige o máximo do seu veículo. Sem achismos. Sem improvisos. Apenas verdade técnica.</p>
+                    <div class="hero__cta-group">
+                        <a href="https://wa.me/5541995907697?text=Olá,%20gostaria%20de%20agendar%20uma%20manutenção." target="_blank" rel="noopener noreferrer" class="btn btn--primary" aria-label="Agendar manutenção via WhatsApp">
+                            <span class="btn__text">AGENDAR MANUTENÇÃO</span>
+                            <span class="btn__arrow">→</span>
+                        </a>
+                        <a href="#kits" class="btn btn--ghost">
+                            <span class="btn__text">VER KITS</span>
+                            <span class="btn__arrow">↓</span>
+                        </a>
+                    </div>
+
+                    <div class="hero__stats">
+                        <div class="hero__stat">
+                            <div class="hero__stat-val" data-count="10">0</div>
+                            <div class="hero__stat-suffix">+</div>
+                            <div class="hero__stat-lbl">Anos de<br />Experiência</div>
+                        </div>
+                        <div class="hero__stat-divider" aria-hidden="true"></div>
+                        <div class="hero__stat">
+                            <div class="hero__stat-val" data-count="11000">0</div>
+                            <div class="hero__stat-suffix">+</div>
+                            <div class="hero__stat-lbl">Veículos<br />Atendidos</div>
+                        </div>
+                        <div class="hero__stat-divider" aria-hidden="true"></div>
+                        <div class="hero__stat">
+                            <div class="hero__stat-val" data-count="22">0</div>
+                            <div class="hero__stat-suffix"></div>
+                            <div class="hero__stat-lbl">Serviços<br />Especializados</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero__scroll" aria-hidden="true">
+                <div class="scroll__line"></div>
+                <span>SCROLL</span>
+            </div>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker__track" id="tickerTrack">
+                <span>DIAGNÓSTICO AVANÇADO</span><span class="ticker__sep">◆</span>
+                <span>MECÂNICA ESPECIALIZADA</span><span class="ticker__sep">◆</span>
+                <span>ZERO IMPROVISO</span><span class="ticker__sep">◆</span>
+                <span>VERDADE TÉCNICA</span><span class="ticker__sep">◆</span>
+                <span>+10 ANOS</span><span class="ticker__sep">◆</span>
+                <span>+11.000 VEÍCULOS</span><span class="ticker__sep">◆</span>
+                <span>CURITIBA — PR</span><span class="ticker__sep">◆</span>
+                <span>DIAGNÓSTICO AVANÇADO</span><span class="ticker__sep">◆</span>
+                <span>MECÂNICA ESPECIALIZADA</span><span class="ticker__sep">◆</span>
+                <span>ZERO IMPROVISO</span><span class="ticker__sep">◆</span>
+                <span>VERDADE TÉCNICA</span><span class="ticker__sep">◆</span>
+                <span>+10 ANOS</span><span class="ticker__sep">◆</span>
+                <span>+11.000 VEÍCULOS</span><span class="ticker__sep">◆</span>
+                <span>CURITIBA — PR</span><span class="ticker__sep">◆</span>
+            </div>
+        </div>
+
+        <section class="section" id="especialidade" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about__grid">
+                    <div class="about__image reveal">
+                        <div class="about__image-wrap">
+                            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80&auto=format&fit=crop" alt="Técnico especialista realizando diagnóstico preciso em motor automotivo" loading="lazy" />
+                            <div class="about__image-badge">
+                                <span class="badge-num">+10</span>
+                                <span class="badge-lbl">Anos</span>
+                            </div>
+                            <div class="about__crosshair about__crosshair--tl" aria-hidden="true"></div>
+                            <div class="about__crosshair about__crosshair--br" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="about__text reveal">
+                        <span class="section__label">Quem Somos</span>
+                        <h2 class="section__title" id="about-title">A REFERÊNCIA EM<br />MECÂNICA<br /><span class="title--outline">AVANÇADA.</span></h2>
+                        <p>Na Garagem Mendes Auto Car, cada diagnóstico é conduzido com rigor técnico absoluto. Não operamos com suposições — operamos com dados, equipamentos de ponta e o conhecimento acumulado em mais de 10 anos de excelência no setor automotivo.</p>
+                        <p>Nossa filosofia é simples: o seu veículo merece uma abordagem cirúrgica. Identificamos a causa-raiz de cada falha antes de propor qualquer intervenção, eliminando desperdícios e garantindo que cada real investido produza resultado real e duradouro.</p>
+                        <p>Somos a escolha dos motoristas que não aceitam "deve ser isso" como resposta. Aqui, a verdade técnica é inegociável.</p>
+                        <div class="about__badges">
+                            <div class="badge">
+                                <div class="badge__icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+                                </div>
+                                <div>
+                                    <div class="badge__title">Diagnóstico Computadorizado</div>
+                                    <div class="badge__sub">Tecnologia de última geração</div>
+                                </div>
+                            </div>
+                            <div class="badge">
+                                <div class="badge__icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+                                </div>
+                                <div>
+                                    <div class="badge__title">Técnicos Especialistas</div>
+                                    <div class="badge__sub">Certificados e experientes</div>
+                                </div>
+                            </div>
+                            <div class="badge">
+                                <div class="badge__icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                                </div>
+                                <div>
+                                    <div class="badge__title">Garantia de Serviço</div>
+                                    <div class="badge__sub">Peças e mão de obra</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="servicos" aria-labelledby="services-title">
+            <div class="container">
+                <header class="services__header reveal">
+                    <span class="section__label">Nossos Serviços</span>
+                    <h2 class="section__title" id="services-title">MECÂNICA AUTOMOTIVA<br /><span class="title--outline">DE ALTA PRECISÃO</span></h2>
+                    <p class="section__sub">Cada intervenção é executada por técnicos especializados com equipamentos de última geração. Zero improvisação. Resultado garantido.</p>
+                </header>
+
+                <div class="services__category">
+                    <h3 class="services__cat-title"><span>Motor</span></h3>
+                    <div class="services__grid">
+                        <article class="svc-card reveal" data-index="1">
+                            <div class="svc-card__number">01</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Troca de Óleo</h3>
+                                <p class="svc-card__text">O óleo do motor é o fluido vital de todo o sistema de lubrificação. Sua degradação provoca desgaste prematuro de pistões, bronzinas e comando de válvulas, levando a falhas estruturais irreversíveis e custosas.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Troca de Óleo')" aria-label="Agendar Troca de Óleo">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="2">
+                            <div class="svc-card__number">02</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Troca de Velas de Ignição</h3>
+                                <p class="svc-card__text">Velas desgastadas comprometem a eficiência da combustão, gerando falhas de ignição, aumento de consumo de combustível e danos diretos ao catalisador. A substituição no intervalo correto preserva potência e economia.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Troca de Velas de Ignição')" aria-label="Agendar Troca de Velas de Ignição">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="3">
+                            <div class="svc-card__number">03</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Troca de Correia Dentada</h3>
+                                <p class="svc-card__text">A correia dentada sincroniza o virabrequim com o comando de válvulas. Seu rompimento causa colisão entre pistões e válvulas em motores de interferência, resultando em destruição total do conjunto de cabeçote.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Troca de Correia Dentada')" aria-label="Agendar Troca de Correia Dentada">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="4">
+                            <div class="svc-card__number">04</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Limpeza de Bicos Injetores</h3>
+                                <p class="svc-card__text">Injetores parcialmente obstruídos alteram o padrão de injeção, provocando mistura rica ou pobre, falhas em marcha lenta, perda de potência e aumento significativo de emissões. A limpeza ultrassônica restaura o desempenho original.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Limpeza de Bicos Injetores')" aria-label="Agendar Limpeza de Bicos Injetores">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="5">
+                            <div class="svc-card__number">05</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Limpeza de TBI e Sistema</h3>
+                                <p class="svc-card__text">O corpo de borboleta acumula depósitos de carbono que distorcem a leitura dos sensores de posição e causam instabilidade de rotação, afogamentos e aceleração irregular. A limpeza especializada restaura a resposta precisa do sistema.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Limpeza de TBI e Sistema')" aria-label="Agendar Limpeza de TBI">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="6">
+                            <div class="svc-card__number">06</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Descarbonização de Válvulas</h3>
+                                <p class="svc-card__text">O acúmulo de carbono nas válvulas de admissão reduz o fluxo de ar, compromete o fechamento hermético e provoca perda de compressão. A descarbonização profissional recupera a eficiência térmica e a resposta do motor.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Descarbonização de Válvulas')" aria-label="Agendar Descarbonização">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="7">
+                            <div class="svc-card__number">07</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Troca de Embreagem</h3>
+                                <p class="svc-card__text">O desgaste do disco e da placa de pressão compromete a transferência de torque, causando patinação, dificuldade de engate e sobrecarga térmica na caixa de câmbio. A substituição do conjunto garante transmissão precisa e segurança.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Troca de Embreagem')" aria-label="Agendar Troca de Embreagem">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="8">
+                            <div class="svc-card__number">08</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Troca de Fluidos e Aditivos</h3>
+                                <p class="svc-card__text">Fluidos de transmissão, câmbio e diferencial degradados perdem suas propriedades lubrificantes e anticorrosivas, acelerando o desgaste de engrenagens e rolamentos. A renovação completa protege os sistemas mais críticos do veículo.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Troca de Fluidos e Aditivos')" aria-label="Agendar Troca de Fluidos">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="services__category">
+                    <h3 class="services__cat-title"><span>Suspensão e Freios</span></h3>
+                    <div class="services__grid">
+                        <article class="svc-card reveal" data-index="9">
+                            <div class="svc-card__number">09</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Suspensão</h3>
+                                <p class="svc-card__text">A suspensão é o sistema responsável pelo contato seguro entre o veículo e o pavimento. Componentes desgastados — buchas, pivôs e terminal de direção — comprometem o controle direcional, aumentam a distância de frenagem e aceleram o desgaste dos pneus.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Suspensão')" aria-label="Agendar revisão de Suspensão">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="10">
+                            <div class="svc-card__number">10</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Sistema de Freios (Discos e Tambores)</h3>
+                                <p class="svc-card__text">Discos com espessura abaixo do limite mínimo e pastilhas desgastadas reduzem drasticamente a eficiência de frenagem, elevando o risco de colisão. A inspeção e substituição periódica do conjunto é um imperativo de segurança, não uma opção.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Sistema de Freios (Discos e Tambores)')" aria-label="Agendar revisão do Sistema de Freios">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="11">
+                            <div class="svc-card__number">11</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Amortecedores</h3>
+                                <p class="svc-card__text">Amortecedores falhos permitem oscilações excessivas da carroceria, prejudicando a estabilidade em curvas, o contato dos pneus com o asfalto e a eficácia do sistema de freios. Um amortecedor com vazamento deve ser substituído imediatamente.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Amortecedores')" aria-label="Agendar troca de Amortecedores">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="12">
+                            <div class="svc-card__number">12</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Alinhamento</h3>
+                                <p class="svc-card__text">O desalinhamento provoca desgaste assimétrico e acelerado dos pneus, esforço desnecessário na direção e instabilidade em linha reta. O alinhamento computadorizado de 4 rodas restabelece os ângulos originais de fábrica com precisão milimétrica.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Alinhamento')" aria-label="Agendar Alinhamento">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="13">
+                            <div class="svc-card__number">13</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Balanceamento</h3>
+                                <p class="svc-card__text">O desequilíbrio de massa nos conjuntos roda-pneu gera vibrações que comprometem a vida útil dos rolamentos de roda, amortecedores e do próprio pneu. O balanceamento dinâmico eletrônico elimina as vibrações na fonte e prolonga a durabilidade do conjunto.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Balanceamento')" aria-label="Agendar Balanceamento">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="14">
+                            <div class="svc-card__number">14</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Troca de Fluido de Freio</h3>
+                                <p class="svc-card__text">O fluido de freio é higroscópico e absorve umidade ao longo do tempo, reduzindo seu ponto de ebulição. Em frenagens intensas, isso causa a vaporização do fluido e a perda total da pressão hidráulica — uma falha com consequências fatais.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Troca de Fluido de Freio')" aria-label="Agendar Troca de Fluido de Freio">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="15">
+                            <div class="svc-card__number">15</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Limpeza no Sistema de Freios</h3>
+                                <p class="svc-card__text">A contaminação por pó de pastilha, ferrugem e resíduos de borracha compromete a mobilidade dos pistões das pinças e a eficiência dos freios traseiros. A limpeza e lubrificação dos pontos de deslizamento restauram a frenagem linear e simétrica.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Limpeza no Sistema de Freios')" aria-label="Agendar Limpeza no Sistema de Freios">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="services__category">
+                    <h3 class="services__cat-title"><span>Elétrica e Diagnóstico</span></h3>
+                    <div class="services__grid">
+                        <article class="svc-card reveal" data-index="16">
+                            <div class="svc-card__number">16</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Elétrica e Diagnóstico</h3>
+                                <p class="svc-card__text">Falhas elétricas intermitentes são as mais complexas de rastrear e as mais custosas quando ignoradas. Nossa inspeção elétrica identifica curtos, falhas de terra, sobrecargas e circuitos abertos com precisão, evitando incêndios e danos à ECU do veículo.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Elétrica e Diagnóstico')">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="17">
+                            <div class="svc-card__number">17</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Motor de Partida</h3>
+                                <p class="svc-card__text">O motor de partida com falha compromete o acionamento do motor, podendo danificar a coroa do volante e a bateria por sobrecarga. A revisão preventiva identifica desgastes no bendix, escovas e solenóide antes da falha catastrófica.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Motor de Partida')">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="18">
+                            <div class="svc-card__number">18</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Alternador</h3>
+                                <p class="svc-card__text">O alternador é responsável por recarregar a bateria e alimentar todos os sistemas elétricos em operação. Sua falha provoca descarga progressiva da bateria, desligamento repentino do veículo e danos à rede elétrica.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Alternador')">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="19">
+                            <div class="svc-card__number">19</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Scanner Automotivo</h3>
+                                <p class="svc-card__text">O scanner profissional acessa os módulos eletrônicos do veículo — ECU, ABS, Airbag, câmbio — e lê os códigos de falha (DTCs) em tempo real. É a ferramenta diagnóstica mais eficaz para eliminar hipóteses e apontar com precisão a origem de qualquer anomalia.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Scanner Automotivo')">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="20">
+                            <div class="svc-card__number">20</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Sensores</h3>
+                                <p class="svc-card__text">Sensores de oxigênio, MAP, TPS e CKP com leituras incorretas confundem a ECU e produzem mapeamentos de injeção equivocados, resultando em consumo excessivo, falhas de aceleração e emissões fora do padrão. A substituição precisa e a calibração são obrigatórias.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Sensores')">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="21">
+                            <div class="svc-card__number">21</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Atuadores</h3>
+                                <p class="svc-card__text">Atuadores de marcha lenta, válvulas de purga do cânister e solenoides de VVT com defeito causam comportamentos erráticos do motor que o scanner por si só não resolve. A análise funcional e teste em bancada determinam com exatidão a necessidade de substituição.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Atuadores')">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+
+                        <article class="svc-card reveal" data-index="22">
+                            <div class="svc-card__number">22</div>
+                            <div class="svc-card__body">
+                                <h3 class="svc-card__title">Iluminação</h3>
+                                <p class="svc-card__text">Falhas no sistema de iluminação comprometem a visibilidade noturna e a sinalização do veículo, aumentando exponencialmente o risco de acidentes. Realizamos inspeção completa do feixe óptico, faróis, lanternas, setas e sistema de iluminação interna com verificação de todo o cabeamento.</p>
+                                <button class="svc-card__btn" onclick="agendarServico('Iluminação')">
+                                    <span>AGENDAR</span><span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                            <div class="svc-card__hover-bar" aria-hidden="true"></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="kits" aria-labelledby="kits-title">
+            <div class="container">
+                <header class="store__header reveal">
+                    <span class="section__label">Apenas o Melhor</span>
+                    <h2 class="section__title" id="kits-title">KITS DE REVISÃO<br /><span class="title--outline">E MANUTENÇÃO</span></h2>
+                    <p class="section__sub">Combos elaborados para garantir a máxima eficiência. Escolha seu kit e solicite o orçamento exato para seu veículo no nosso WhatsApp.</p>
+                </header>
+
+                <div class="store__grid" id="storeGridHome"></div>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="depoimentos" aria-labelledby="social-title">
+            <div class="container">
+                <header class="services__header reveal">
+                    <span class="section__label">Depoimentos</span>
+                    <h2 class="section__title" id="social-title">O QUE NOSSOS<br /><span class="title--outline">CLIENTES DIZEM</span></h2>
+                </header>
+                <div class="social__grid">
+
+                    <article class="review-card reveal" aria-label="Depoimento de Alison Padilha">
+                        <div class="review-card__header">
+                            <div class="review-card__stars" aria-label="5 estrelas">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                            </div>
+                            <div class="review-card__quote-mark">"</div>
+                        </div>
+                        <p class="review-card__text">Buscava há um tempo um profissional qualificado pra mexer na minha Tiguan turbo, enfim encontrei a melhor pessoa pra isso. Desde o primeiro contato, foi totalmente transparente, apresentando o diagnóstico completo de todas as falhas... Me passou muita confiança e deixou um resultado final perfeito. Além de tudo deu um talento com uma lavagem. Só tenho a agradecer.</p>
+                        <div class="review-card__author">
+                            <div class="review-card__avatar" aria-hidden="true">AP</div>
+                            <div>
+                                <div class="review-card__name">Alison Padilha</div>
+                                <div class="review-card__vehicle">VW Tiguan — Cliente Verificado</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card reveal" aria-label="Depoimento de Kelly Cristiane">
+                        <div class="review-card__header">
+                            <div class="review-card__stars" aria-label="5 estrelas">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                            </div>
+                            <div class="review-card__quote-mark">"</div>
+                        </div>
+                        <p class="review-card__text">Quero deixar aqui minha avaliação positiva para a Garagem Mendes! Fui muito bem atendida desde o primeiro contato. O profissional foi atencioso, explicou tudo com clareza e passou muita confiança no serviço realizado. Além disso, o trabalho foi feito com qualidade, dentro do prazo e com um preço justo. Recomendo para outras pessoas.</p>
+                        <div class="review-card__author">
+                            <div class="review-card__avatar" aria-hidden="true">KC</div>
+                            <div>
+                                <div class="review-card__name">Kelly Cristiane</div>
+                                <div class="review-card__vehicle">Cliente Verificada</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card reveal" aria-label="Igor Barros">
+                        <div class="review-card__header">
+                            <div class="review-card__stars" aria-label="5 estrelas">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                            </div>
+                            <div class="review-card__quote-mark">"</div>
+                        </div>
+                        <p class="review-card__text">Profissional qualificado, preço justo e serviço de qualidade! Indico para todos os conhecidos!</p>
+                        <div class="review-card__author">
+                            <div class="review-card__avatar" aria-hidden="true">IB</div>
+                            <div>
+                                <div class="review-card__name">Igor Barros</div>
+                                <div class="review-card__vehicle">Cliente Verificado</div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div id="faq" class="faq__wrap reveal" aria-labelledby="faq-title">
+                    <div class="faq__header">
+                        <span class="section__label">Dúvidas</span>
+                        <h2 class="faq__title" id="faq-title">PERGUNTAS<br /><span class="title--outline">FREQUENTES</span></h2>
+                    </div>
+                    <div class="faq__list">
+                        <div class="faq__item" role="listitem">
+                            <button class="faq__question" aria-expanded="false" aria-controls="faq-a1">
+                                <span class="faq__q-num">01</span>
+                                <span class="faq__q-text">Quais marcas e modelos vocês atendem?</span>
+                                <span class="faq__chevron" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq__answer" id="faq-a1" role="region">
+                                <p>Atendemos veículos de todas as marcas e categorias: nacionais e importados, passeio, SUVs e utilitários. Nossa equipe possui expertise em marcas como Volkswagen, Fiat, GM, Ford, Toyota, Honda, Hyundai, BMW, Mercedes-Benz, Audi, Jeep, Mitsubishi e demais. Caso tenha dúvida sobre seu modelo específico, entre em contato antes do agendamento.</p>
+                            </div>
+                        </div>
+                        <div class="faq__item" role="listitem">
+                            <button class="faq__question" aria-expanded="false" aria-controls="faq-a2">
+                                <span class="faq__q-num">02</span>
+                                <span class="faq__q-text">Qual é a garantia dos serviços realizados?</span>
+                                <span class="faq__chevron" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq__answer" id="faq-a2" role="region">
+                                <p>Todos os serviços executados na Garagem Mendes Auto Car possuem garantia formal de peças e mão de obra. O prazo varia conforme o tipo de intervenção: serviços de motor e suspensão possuem garantia mínima de 3 meses. As condições completas são fornecidas por escrito na ordem de serviço antes do início de qualquer trabalho.</p>
+                            </div>
+                        </div>
+                        <div class="faq__item" role="listitem">
+                            <button class="faq__question" aria-expanded="false" aria-controls="faq-a3">
+                                <span class="faq__q-num">03</span>
+                                <span class="faq__q-text">Como funciona o processo de agendamento?</span>
+                                <span class="faq__chevron" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq__answer" id="faq-a3" role="region">
+                                <p>O agendamento é realizado diretamente via WhatsApp em nosso botão de contato. Informe o modelo e ano do veículo, o serviço desejado ou o sintoma que está apresentando. Nossa equipe confirmará a disponibilidade de horário, estimará o prazo de execução e fornecerá um orçamento prévio. Atendemos de segunda a sexta, das 09h às 18h.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a href="#inicio" class="nav__logo">
+                        <img src="logonova.png" alt="Garagem Mendes Auto Car" />
+                    </a>
+                    <p>Diagnóstico avançado e mecânica especializada de ponta. A escolha de quem exige o máximo do próprio veículo.</p>
+                    <div class="footer__social">
+                        <a href="https://instagram.com/garagemmendes" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 1.76-6.98 6.979-.058 1.28-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 5.211 2.612 6.77 6.98 6.979 1.28.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-1.771 6.979-6.979.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-5.21-2.612-6.77-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://wa.me/5541995907697" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884" /></svg>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Navegação</h3>
+                    <nav class="footer__nav">
+                        <a href="#inicio">Início</a>
+                        <a href="#especialidade">Quem Somos</a>
+                        <a href="#servicos">Serviços</a>
+                        <a href="#kits">Kits de Revisão</a>
+                        <a href="#faq">FAQ</a>
+                    </nav>
+                </div>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Atendimento</h3>
+                    <ul class="footer__contact-list">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>(41) 99590-7697</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Rua Alberto Potier, 458<br />Curitiba, PR</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                            <span>Seg–Sex: 09h–18h</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer__col footer__map-col">
+                    <h3 class="footer__title">Localização</h3>
+                    <div class="footer__map-wrap">
+                        <iframe src="https://maps.google.com/maps?q=Garagem%20Mendes%2C%20Rua%20Alberto%20Potier%2C%20458%20-%20Boa%20Vista%2C%20Curitiba%20-%20PR&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                allowfullscreen="" loading="lazy"
+                                title="Localização Garagem Mendes">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bar">
+            <div class="container footer__bar-inner">
+                <span>© <span id="year"></span> Garagem Mendes Auto Car. Todos os direitos reservados.</span>
+                <span>Desenvolvido por <a href="https://instagram.com/nexya.tech" target="_blank" rel="noopener noreferrer">nexya</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer__head">
+            <h2><span class="cart-head-dot"></span>Orçamento</h2>
+            <button class="cart-close-btn" id="cartClose" aria-label="Fechar">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty"><p>Sua lista de orçamento está vazia.</p></div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none">
+            <div class="cart-subtotal">
+                <span>Total Estimado</span>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+            <button class="cart-whatsapp-btn" id="cartWhatsappBtn">SOLICITAR ORÇAMENTO NO WHATSAPP</button>
+        </div>
+    </aside>
+
+    <a href="https://wa.me/5541995907697?text=Olá,%20gostaria%20de%20agendar%20uma%20manutenção." target="_blank" rel="noopener noreferrer" class="fab" aria-label="Entrar em contato via WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884" /></svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
